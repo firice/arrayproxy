@@ -63,7 +63,8 @@ GW_HOST=vpn.example.com GW_USER=me GW_PASS=secret python3 -m arrayproxy
 - 只用标准库，装完就能跑；
 - 单连接复用多路流，断线自动重连；
 - 控制台自带浅色/深色主题，不加载任何外部资源；
-- 容器非 root、只读根文件系统、丢弃全部能力。
+- 容器非 root、只读根文件系统、丢弃全部能力；
+- 镜像跟着 `main` 走，`latest` 始终是最新提交，不需要等版本发布。
 
 ## 注意
 
