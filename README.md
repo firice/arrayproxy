@@ -17,6 +17,8 @@
 
 纯 Python 标准库实现，**不含任何遥测**：不采集设备信息，不回连，不上报。
 
+![控制台](docs/dashboard-light.png)
+
 ## 用起来
 
 ```bash
@@ -43,6 +45,12 @@ docker pull ghcr.io/firice/arrayproxy:latest
 GW_HOST=vpn.example.com GW_USER=me GW_PASS=secret python3 -m arrayproxy
 ```
 
+## 跑起来是这样
+
+对着本地起的模拟网关跑的完整流程：登录、建隧道、两个代理端口各发一次请求、再看一眼控制台接口。
+
+![终端实测](docs/terminal.png)
+
 ## 配置
 
 都在 `.env` 里，常用的几个：
@@ -65,6 +73,8 @@ GW_HOST=vpn.example.com GW_USER=me GW_PASS=secret python3 -m arrayproxy
 - 控制台自带浅色/深色主题，不加载任何外部资源；
 - 容器非 root、只读根文件系统、丢弃全部能力；
 - 镜像跟着 `main` 走，`latest` 始终是最新提交，不需要等版本发布。
+
+![深色主题](docs/dashboard-dark.png)
 
 ## 注意
 
