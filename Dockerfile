@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 
-FROM python:3.12-alpine
+FROM python:3.15-alpine
 
 LABEL org.opencontainers.image.title="arrayproxy" \
       org.opencontainers.image.description="HTTP/SOCKS5 proxy over an SSL VPN gateway session, with no telemetry" \
