@@ -87,7 +87,12 @@ make rename OWNER=你的GitHub用户名   # fork 后改成你自己的账号
 
 ## Star 曲线
 
-[![Star History Chart](https://api.star-history.com/svg?repos=firice/arrayproxy&type=Date)](https://star-history.com/#firice/arrayproxy&Date)
+<a href="https://www.star-history.com/#firice/arrayproxy&Date">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=firice/arrayproxy&type=Date&theme=dark">
+    <img src="https://api.star-history.com/svg?repos=firice/arrayproxy&type=Date" alt="arrayproxy 的 Star 数量变化">
+  </picture>
+</a>
 
 ## 许可
 
