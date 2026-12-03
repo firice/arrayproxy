@@ -1,0 +1,75 @@
+name: release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+  packages: write
+  id-token: write
+
+env:
+  IMAGE: ghcr.io/${{ github.repository_owner }}/arrayproxy
+
+jobs:
+  publish:
+    name: publish
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
+      - name: log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: derive tags
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ env.IMAGE }}
+          tags: |
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
+            type=semver,pattern={{major}}
+            type=raw,value=latest
+      - name: build and push
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          provenance: true
+          sbom: true
+      - name: build source archive
+        run: |
+          NAME="arrayproxy-${{ github.ref_name }}"
+          mkdir -p "dist/$NAME"
+          git archive --format=tar HEAD | tar -x -C "dist/$NAME"
+          rm -rf "dist/$NAME/.git"
+          ( cd dist && zip -qr "$NAME.zip" "$NAME" && rm -rf "$NAME" )
+          ( cd dist && sha256sum ./*.zip > SHA256SUMS )
+          ls -l dist
+      - name: create release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: arrayproxy ${{ github.ref_name }}
+          generate_release_notes: true
+          files: |
+            dist/*.zip
+            dist/SHA256SUMS
+          body: |
+
+            ```
+            docker pull ${{ env.IMAGE }}:${{ github.ref_name }}
+            ```
+
+            Multi-arch (`linux/amd64`, `linux/arm64`), non-root, read-only root
+            filesystem, `cap_drop: ALL`. See README.md for the compose file.

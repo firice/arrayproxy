@@ -1,0 +1,5 @@
+services:
+  arrayproxy:
+    build:
+      context: .
+    image: arrayproxy:dev
