@@ -37,8 +37,6 @@ curl -x http://127.0.0.1:8080 https://ifconfig.me       # HTTP
 docker pull ghcr.io/firice/arrayproxy:latest
 ```
 
-> 镜像默认私有，先 `docker login ghcr.io`，或在仓库的 Packages 设置里改成 Public。
-
 不用 Docker 也可以（Python 3.11+）：
 
 ```bash
