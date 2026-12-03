@@ -11,6 +11,7 @@
 [![python](https://img.shields.io/badge/python-3.11%2B-3776ab?style=flat-square&logo=python&logoColor=white)](pyproject.toml)
 [![deps](https://img.shields.io/badge/dependencies-none-34d399?style=flat-square)](pyproject.toml)
 [![telemetry](https://img.shields.io/badge/telemetry-none-34d399?style=flat-square)](https://github.com/firice/arrayproxy#注意)
+[![linux.do](https://img.shields.io/badge/community-linux.do-0f172a?style=flat-square)](https://linux.do)
 
 把 SSL VPN 隧道变成普通的 HTTP / SOCKS5 代理端口。浏览器、终端、CI 直接就能用。
 
@@ -81,6 +82,10 @@ make lint      # ruff
 make run       # 本地启动
 make rename OWNER=你的GitHub用户名   # fork 后改成你自己的账号
 ```
+
+## 致谢
+
+感谢 [LINUX DO](https://linux.do) 社区 —— 项目的想法、测试和反馈都来自那里的讨论。
 
 ## Star 曲线
 
