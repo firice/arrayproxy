@@ -1,0 +1,3 @@
+services:
+  arrayproxy:
+    mac_address: ${CONTAINER_MAC:?set CONTAINER_MAC, e.g. 02:00:5e:10:00:01}
