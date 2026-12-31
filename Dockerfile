@@ -4,7 +4,7 @@ FROM python:3.12-alpine
 
 LABEL org.opencontainers.image.title="arrayproxy" \
       org.opencontainers.image.description="HTTP/SOCKS5 proxy over an SSL VPN gateway session, with no telemetry" \
-      org.opencontainers.image.licenses="MIT"
+      org.opencontainers.image.licenses="LicenseRef-MITNC-1.1"
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
@@ -13,6 +13,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 COPY arrayproxy/ ./arrayproxy/
+COPY LICENSE ./LICENSE
 
 RUN addgroup -S -g 10001 arrayproxy \
  && adduser -S -u 10001 -G arrayproxy -h /var/lib/arrayproxy arrayproxy \

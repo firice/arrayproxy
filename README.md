@@ -107,4 +107,4 @@ make rename OWNER=你的GitHub用户名   # fork 后改成你自己的账号
 
 ## 许可
 
-MIT，见 `LICENSE`。
+MITNC-1.1（MIT + No Capture），见 `LICENSE`。这是源码可用条款，不属于 OSI 开源许可证。
